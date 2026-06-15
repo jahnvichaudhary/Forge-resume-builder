@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  background: #f7f4ec;
+  color: #11131a;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: 50;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 px-4 py-2.5 border-2 border-ink font-medium transition-all duration-150 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+}
+.btn-primary { @apply btn bg-accent text-ink shadow-softhard hover:-translate-y-0.5; }
+.btn-dark { @apply btn bg-ink text-paper shadow-softhard hover:-translate-y-0.5; }
+.btn-ghost { @apply btn bg-paper text-ink shadow-softhard hover:-translate-y-0.5; }
+
+.field {
+  @apply w-full bg-paper border-2 border-ink px-3 py-2 text-sm focus:outline-none focus:shadow-softhard focus:-translate-x-[2px] focus:-translate-y-[2px] transition-all;
+}
+.label { @apply text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1 block; }
+
+.card {
+  @apply bg-paper border-2 border-ink shadow-hard;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
