@@ -45,8 +45,7 @@ src/
 ```
 
 ## Open in VS Code
-1. Unzip `resume-builder.zip`
-2. `cd resume-builder && npm install && npm run dev`
-3. Open the folder in VS Code
+1. npm install && npm run dev`
 
-That's it. Happy shipping.
+
+
